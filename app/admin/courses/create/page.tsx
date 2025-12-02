@@ -44,10 +44,13 @@ import { tryCatch } from "@/hooks/try-catch";
 import { CreateCourse } from "./action";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { useConfetti } from "@/hooks/use-confetti";
 
 const CreateCoursePage = () => {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+  const { triggerConfetti } = useConfetti();
+
   const form = useForm<CourseSchemaType>({
     resolver: zodResolver(courseSchema) as any,
     defaultValues: {
@@ -72,6 +75,7 @@ const CreateCoursePage = () => {
 
       if (data?.status === "success") {
         toast.success(data.message);
+        triggerConfetti();
         form.reset();
         router.push("/admin/courses");
       } else if (data?.status === "error") {
@@ -176,7 +180,11 @@ const CreateCoursePage = () => {
                   <FormItem className="w-full">
                     <FormLabel>Thumbnail Image</FormLabel>
                     <FormControl>
-                      <Uploader value={field.value} onChange={field.onChange} fileTypeAccepted="image" />
+                      <Uploader
+                        value={field.value}
+                        onChange={field.onChange}
+                        fileTypeAccepted="image"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -299,7 +307,11 @@ const CreateCoursePage = () => {
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isPending}>
+              <Button
+                type="submit"
+                disabled={isPending}
+                className={isPending ? "" : "cursor-pointer"}
+              >
                 {isPending ? (
                   <>
                     Creating... <Loader2 className="animate-spin ml-1" />

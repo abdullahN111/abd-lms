@@ -8,6 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useConstructUrl } from "@/hooks/use-construct-url";
 import {
   ArrowRight,
@@ -38,20 +39,26 @@ const AdminCourseCard = ({ data }: iAppProps) => {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
             <DropdownMenuItem asChild>
-              <Link href={`/admin/courses/${data.id}/edit`}>
+              <Link
+                href={`/admin/courses/${data.id}/edit`}
+                className="cursor-pointer"
+              >
                 <Pencil className="size-4" />
                 Edit Course
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
-              <Link href={`/courses/${data.slug}`}>
+              <Link href={`/courses/${data.slug}`} className="cursor-pointer">
                 <Eye className="size-4" />
                 Preview
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
-              <Link href={`/admin/courses/${data.id}/delete`}>
+              <Link
+                href={`/admin/courses/${data.id}/delete`}
+                className="cursor-pointer"
+              >
                 <Trash2 className="size-4 text-destructive" />
                 Delete
               </Link>
@@ -69,7 +76,7 @@ const AdminCourseCard = ({ data }: iAppProps) => {
       <CardContent className="p-4">
         <Link
           href={`/admin/courses/${data.id}/edit`}
-          className="font-medium text-lg line-clamp-2 hover:underline group-hover:text-primary transition-colors"
+          className="font-medium text-lg line-clamp-2 hover:underline group-hover:text-primary transition-colors cursor-pointer"
         >
           {data.title}
         </Link>
@@ -100,3 +107,32 @@ const AdminCourseCard = ({ data }: iAppProps) => {
 };
 
 export default AdminCourseCard;
+
+export function AdminCourseCardSkeleton() {
+  return (
+    <Card className="group relative py-0 gap-0">
+      <div className="absolute top-2 right-2 z-10 flex items-center gap-2">
+        <Skeleton className="h-6 w-16 rounded-full" />
+        <Skeleton className="size-8 rounded-md" />
+      </div>
+      <div className="w-full relative h-fit">
+        <Skeleton className="w-full rounded-t-lg aspect-video h-[250px] object-cover" />
+      </div>
+      <CardContent className="p-4">
+        <Skeleton className="h-6 w-3/4 mb-2 rounded" />
+        <Skeleton className="h-4 w-full mb-4 rounded" />
+        <div className="mt-4 flex items-center gap-x-5">
+          <div className="flex items-center gap-x-2">
+            <Skeleton className="size-6 rounded-md" />
+            <Skeleton className="h-4 w-10 rounded" />
+          </div>
+          <div className="flex items-center gap-x-2">
+            <Skeleton className="size-6 rounded-md" />
+            <Skeleton className="h-4 w-10 rounded" />
+          </div>
+        </div>
+        <Skeleton className="mt-4 h-10 w-full rounded" />
+      </CardContent>
+    </Card>
+  );
+}
