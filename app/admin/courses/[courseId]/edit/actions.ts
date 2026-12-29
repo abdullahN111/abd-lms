@@ -12,17 +12,11 @@ import {
   lessonSchema,
   LessonSchemaType,
 } from "@/lib/zodSchema";
-import { detectBot, fixedWindow, request } from "@arcjet/next";
+import { fixedWindow, request } from "@arcjet/next";
 import { error } from "console";
 import { revalidatePath } from "next/cache";
 
 const aj = arcjet
-  .withRule(
-    detectBot({
-      mode: "LIVE",
-      allow: [],
-    })
-  )
   .withRule(
     fixedWindow({
       mode: "LIVE",
